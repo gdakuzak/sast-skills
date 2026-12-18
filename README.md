@@ -37,6 +37,26 @@ The `sast-scan` skill (Claude Code plugin) or `AGENTS.md` (Opencode and other ID
 | sast-report | Consolidated final report ranked by severity |
 
 
+## OWASP Top 10:2025
+
+One skill per category from https://top10.owasp.org/2025/, plus `owasp-report`, which runs all ten in parallel and writes `sast/owasp-top10-report.md` organized by category. Where a category overlaps an existing `sast-*` check, its results are imported instead of re-scanned.
+
+| Skill | Category |
+|---|---|
+| owasp-a01-broken-access-control | A01 Broken Access Control |
+| owasp-a02-security-misconfiguration | A02 Security Misconfiguration |
+| owasp-a03-software-supply-chain-failures | A03 Software Supply Chain Failures |
+| owasp-a04-cryptographic-failures | A04 Cryptographic Failures |
+| owasp-a05-injection | A05 Injection |
+| owasp-a06-insecure-design | A06 Insecure Design |
+| owasp-a07-authentication-failures | A07 Authentication Failures |
+| owasp-a08-software-data-integrity-failures | A08 Software or Data Integrity Failures |
+| owasp-a09-logging-alerting-failures | A09 Security Logging and Alerting Failures |
+| owasp-a10-mishandling-exceptional-conditions | A10 Mishandling of Exceptional Conditions |
+| owasp-report | Runs A01-A10 and consolidates the report |
+
+Run with `/sast:owasp-report`.
+
 ## Installation
 
 ### Claude Code (plugin, recommended)

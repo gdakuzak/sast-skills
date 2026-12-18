@@ -65,3 +65,9 @@ Skip this step if `sast/final-report.md` already exists.
 Launch a single subagent:
 
 > Read all available `sast/*-results.md` files and `sast/architecture.md` for context, then run the sast-report skill to generate `sast/final-report.md` with all findings ranked by severity and confidentiality impact.
+
+---
+
+## Optional: OWASP Top 10:2025 assessment
+
+If the user asks for an OWASP Top 10 review, run the `owasp-report` skill instead of the steps above. It runs `owasp-a01-*` to `owasp-a10-*` in parallel and writes `sast/owasp-top10-report.md`.
