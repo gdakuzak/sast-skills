@@ -2,7 +2,7 @@
   "name": "sast",
   "displayName": "SAST",
   "description": "LLM-driven SAST: analysis, 14 vulnerability checks in parallel, an OWASP Top 10:2025 assessment (A01-A10) and consolidated reports, run on the current project",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "author": {
     "name": "Guilherme Makoto",
     "email": "makoto@rocketti.com.br"

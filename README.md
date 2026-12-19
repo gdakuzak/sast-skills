@@ -127,9 +127,13 @@ All output is written to a `sast/` folder in your project root:
 
 ## Releases
 
-Current version: **v1.0.1**. See [GitHub Releases](https://github.com/gdakuzak/sast-skills/releases) for all versions. Versioning follows [SemVer](https://semver.org/).
+Current version: **v1.1.0**. See [GitHub Releases](https://github.com/gdakuzak/sast-skills/releases) for all versions. Versioning follows [SemVer](https://semver.org/).
 
 ## Changelog
+
+### v1.1.0
+
+- Added OWASP Top 10:2025 skills (`owasp-a01-*` to `owasp-a10-*`) and `owasp-report`, which runs all ten and writes `sast/owasp-top10-report.md`
 
 ### v1.0.1
 
