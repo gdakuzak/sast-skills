@@ -77,6 +77,7 @@ Check which of these files exist in `sast/`:
 - `missingauth-results.md`
 - `businesslogic-results.md`
 - `graphql-results.md`
+- `hardcodedsecrets-results.md`
 
 Also read `sast/architecture.md` if it exists (use it for the project name and context when writing severity rationale).
 
@@ -197,11 +198,26 @@ Findings requiring manual review: N (see individual result files for details)
 | Missing Auth | `sast/missingauth-results.md` | Completed / Not run |
 | Business Logic | `sast/businesslogic-results.md` | Completed / Not run |
 | GraphQL injection | `sast/graphql-results.md` | Completed / Not run |
+| Hardcoded Secrets | `sast/hardcodedsecrets-results.md` | Completed / Not run |
 ```
 
 ---
 
+### Step 5: Archive the run
+
+Once the report is written, archive this run in a folder named with the current date and time, so earlier reports are never overwritten and the next run starts fresh. Run at the project root:
+
+```bash
+run="sast/$(date +%Y%m%d-%H%M%S)" && mkdir -p "$run" && find sast -maxdepth 1 \( -name final-report.md -o -name '*-results.md' -o -name manifest.txt \) ! -name 'owasp-*' -exec mv {} "$run"/ \; && cp sast/architecture.md "$run"/
+```
+
+Tell the user the path of the archived report.
+
+---
+
 ## Important Reminders
+
+**Runs with history** (findings carry a `**Status**` line): also apply the report rules in Step 7 of the `sast-memory` skill, on top of the format above.
 
 - Include ONLY `[VULNERABLE]` and `[LIKELY VULNERABLE]` findings in the Findings section.
 - Mark `[LIKELY VULNERABLE]` findings clearly: append **⚠ Likely Vulnerable** after the finding title.

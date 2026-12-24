@@ -20,6 +20,8 @@ Assess the project in the current working directory against the OWASP Top 10:202
 
 If `sast/architecture.md` does not exist, run `sast-analysis` in-session. Wait for it to finish.
 
+Then run `sast-memory` in-session (Steps 1-6): it compares with earlier runs, asks the user what to analyze and says what to add to each subagent's instruction. Skip it only if it already ran in this session for this run.
+
 ## Step 2: Category checks (parallel)
 
 Skip any category whose results file already exists. Start **one subagent per remaining category, all in parallel**, with this instruction:
@@ -58,7 +60,7 @@ Include `[VULNERABLE]` and `[LIKELY VULNERABLE]` findings in the body; count `[N
 
 Rank within a severity by confidentiality impact (user data, credentials, system internals first).
 
-**Format** (exactly):
+**Format** (exactly, plus the `sast-memory` report rules when there is history):
 
 ```markdown
 # OWASP Top 10:2025 Assessment Report
@@ -106,6 +108,16 @@ Status: `Findings` if any confirmed, `Clean` if checked with none, `N/A` if the 
 [Categories or checks not statically verifiable (e.g. A09 alerting in production, A03 CVE lookups against live databases) and recommended tooling: SCA/SBOM, DAST, cloud config scanners]
 ```
 
+**Runs with history** (findings carry a `**Status**` line): also apply the report rules in Step 7 of the `sast-memory` skill, on top of the format above.
+
 ## Step 4: Wrap up
 
-Tell the user where the report is (`sast/owasp-top10-report.md`) with the severity counts and the categories that had findings. Suggest adding `sast/` to `.gitignore` if it is not there.
+Once the report is written, archive this run in a folder named with the current date and time, so earlier reports are never overwritten and the next run starts fresh. Run at the project root:
+
+```bash
+run="sast/$(date +%Y%m%d-%H%M%S)" && mkdir -p "$run" && mv sast/owasp-top10-report.md sast/owasp-a*-results.md $(ls sast/manifest.txt 2>/dev/null) "$run"/ && cp sast/architecture.md "$run"/
+```
+
+Tell the user where the report is (`sast/<YYYYMMDD-HHMMSS>/owasp-top10-report.md`) with the severity counts and the categories that had findings. Make sure `sast/` is in `.gitignore` (the analysis step may have been skipped on a resumed run): `grep -qxE '/?sast/?' .gitignore 2>/dev/null || { [ -z "$(tail -c1 .gitignore 2>/dev/null)" ] || echo >> .gitignore; echo 'sast/' >> .gitignore; }`
+
+Finally, run Step 8 of `sast-memory` (decisions).

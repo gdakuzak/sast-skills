@@ -16,6 +16,12 @@ Create a `sast/` folder in the project root (if it doesn't already exist). This 
 
 `sast/architecture.md` — technology stack, architecture, entry points, data flows
 
+Before anything else, make sure the project's `.gitignore` ignores `sast/`, since the reports describe exploitable flaws. Run at the project root:
+
+```bash
+grep -qxE '/?sast/?' .gitignore 2>/dev/null || { [ -z "$(tail -c1 .gitignore 2>/dev/null)" ] || echo >> .gitignore; echo 'sast/' >> .gitignore; }
+```
+
 ## Phase 1: Technology Reconnaissance
 
 Explore the codebase and identify:

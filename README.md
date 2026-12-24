@@ -74,7 +74,11 @@ Then, in the project you want to assess:
 
 or just ask "Run vulnerability scan". Individual checks can be run on their own too (e.g. `/sast:sast-sqli`), after `/sast:sast-analysis`.
 
-It skips any step whose output file already exists, so you can safely re-run it after fixing issues. Add `sast/` to your `.gitignore`.
+An interrupted run resumes where it stopped (steps whose output file already exists are skipped). A finished run is archived in its own date/time folder.
+
+`sast-scan` and `owasp-report` share a local memory of those runs (`sast-memory`). When there is an earlier run they ask whether to do a **full analysis** or analyze **only what changed** (changed files and the code they impact; dependencies are always re-checked by `owasp-report`). The report marks each finding as new, persisting, regression or fixed, and after it you can mark false positives, accepted risks and manual reviews, which are remembered in `sast/decisions.md`. Without anyone to answer (CI) the analysis is full.
+
+Impact and code navigation use [graphify](https://pypi.org/project/graphifyy/) (`graphify-out/`, AST only, no LLM); you are asked before it is installed, and without it the skills search imports and calls. Static analysis misses dynamic links, so run a full analysis before releases.
 
 ### Codex
 
@@ -117,19 +121,29 @@ Then ask "Run vulnerability scan".
 
 ## Output
 
-All output is written to a `sast/` folder in your project root:
+All output is written to a `sast/` folder in your project root. When a report is finished, it is moved with its results files (plus a copy of `architecture.md`) into `sast/YYYYMMDD-HHMMSS/`:
 
 | File | Description |
 |---|---|
 | `sast/architecture.md` | Technology stack, architecture, entry points, data flows |
 | `sast/*-results.md` | Per-vulnerability-class findings with proof and remediation |
-| `sast/final-report.md` | Consolidated report ranked by severity |
+| `sast/<YYYYMMDD-HHMMSS>/final-report.md` | Consolidated report ranked by severity |
+| `sast/<YYYYMMDD-HHMMSS>/owasp-top10-report.md` | OWASP Top 10:2025 report (from `owasp-report`) |
+| `sast/decisions.md` | Your false positives, accepted risks and manual reviews |
 
 ## Releases
 
-Current version: **v1.1.0**. See [GitHub Releases](https://github.com/gdakuzak/sast-skills/releases) for all versions. Versioning follows [SemVer](https://semver.org/).
+Current version: **v1.2.0**. See [GitHub Releases](https://github.com/gdakuzak/sast-skills/releases) for all versions. Versioning follows [SemVer](https://semver.org/).
 
 ## Changelog
+
+### v1.2.0
+
+- Each finished report is archived in `sast/YYYYMMDD-HHMMSS/`
+- Added `sast-memory`: `sast-scan` and `owasp-report` compare with earlier runs, offer to analyze only what changed, flag regressions and remember your decisions
+- Optional graphify code graph for impact analysis and navigation
+- The skills add `sast/` to the analyzed project's `.gitignore`
+- Fixed: `sast-report` now includes the hardcoded secrets results
 
 ### v1.1.0
 

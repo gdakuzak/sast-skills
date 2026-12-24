@@ -26,6 +26,12 @@ Run the sast-analysis skill directly (this one stays in-session since later step
 
 ---
 
+## Step 1.5: Memory
+
+Run the `sast-memory` skill in-session (Steps 1-6): it compares with earlier runs, asks the user what to analyze and says what to add to each subagent's instruction.
+
+---
+
 ## Step 2: Vulnerability Detection (Parallel)
 
 Run all checks at the same time. Skip any task where the output file already exists.
@@ -84,4 +90,6 @@ Launch a single subagent:
 
 ## Step 4: Wrap up
 
-Tell the user where the report is (`sast/final-report.md`) with a short severity count, and suggest adding `sast/` to `.gitignore` if it isn't there.
+The sast-report skill archives the run in a date/time folder. Tell the user where the report is (`sast/<YYYYMMDD-HHMMSS>/final-report.md`) with a short severity count. Make sure `sast/` is in `.gitignore` (the analysis step may have been skipped on a resumed run): `grep -qxE '/?sast/?' .gitignore 2>/dev/null || { [ -z "$(tail -c1 .gitignore 2>/dev/null)" ] || echo >> .gitignore; echo 'sast/' >> .gitignore; }`
+
+Finally, run Step 8 of `sast-memory` (decisions).

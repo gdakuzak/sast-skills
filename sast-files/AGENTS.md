@@ -14,6 +14,12 @@ Run the sast-analysis skill directly (this one stays in-session since later step
 
 ---
 
+## Step 1.5: Memory
+
+Run the `sast-memory` skill in-session (Steps 1-6): it compares with earlier runs, asks the user what to analyze and says what to add to each subagent's instruction.
+
+---
+
 ## Step 2: Vulnerability Detection (Parallel)
 
 Run all checks at the same time. Skip any task where the output file already exists.
@@ -65,6 +71,12 @@ Skip this step if `sast/final-report.md` already exists.
 Launch a single subagent:
 
 > Read all available `sast/*-results.md` files and `sast/architecture.md` for context, then run the sast-report skill to generate `sast/final-report.md` with all findings ranked by severity and confidentiality impact.
+
+---
+
+## Step 4: Decisions
+
+Run Step 8 of the `sast-memory` skill.
 
 ---
 
